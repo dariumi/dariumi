@@ -1,0 +1,10 @@
+{
+  "exclude": [],
+  "overrides": {},
+  "descriptions": {
+    "Daria": "Local AI companion",
+    "veil": "Private network layer",
+    "Daphne": "Data tooling",
+    "Arkonova-Network": "Infrastructure and experiments"
+  }
+}
