@@ -24,20 +24,22 @@ greeting={"winter":"❄️ Happy winter! Make yourself a cup of cocoa.","spring"
 mood="Excited" if groups["New"] else "Focused" if groups["Active"] else "Relaxed"
 note={"Excited":"Something new is taking shape!","Focused":"There is fresh code in the workshop.","Relaxed":"A quiet moment to explore and recharge."}[mood]
 lines=["<div align=\"center\">","","# dariumi · Daria's little universe","",greeting,"","Local intelligence · Privacy · Systems · Interfaces","","</div>","","> **Daria · "+mood+"** — "+note,"","## Project universe","", "Activity labels reflect repository pushes, not a promise of ongoing support.",""]
+if season=="winter" and (ROOT/"assets/winter.png").exists():
+    lines[2:2]=['<img src="assets/garland.svg" width="100%" alt="Festive lights">','','<img src="assets/winter.png" width="100%" alt="Daria in her winter workshop">','']
 icons={"New":"✨","Active":"🟢","Maintained":"🟣","Quiet":"🌙","Experimental":"🧪","On hold":"⏸️","Archived":"📦"}
 def safe(s): return html.escape(str(s or ""),quote=False).replace("|","&#124;").replace("\n"," ").replace("[","&#91;").replace("]","&#93;").replace("*","&#42;").replace("_","&#95;").replace("`","&#96;")
 recent=sorted([r for rows in groups.values() for r in rows if not r["archived"]],key=lambda r:r["pushed_at"] or "",reverse=True)
 lines.extend(["## Latest work","","Most recently updated public projects (regardless of activity status).",""])
 for r in recent[:4]:
     lines.append(f"- **[{safe(r['name'])}]({r['html_url']})** — {safe(r['description'] or 'Public project')} · {(r['pushed_at'] or r['created_at'])[:10]}")
-lines.extend(["","## All projects",""])
+lines.extend(["","<details>","<summary>Explore all projects</summary>",""])
 for status,rows in groups.items():
     if not rows: continue
     lines.extend([f"### {icons[status]} {status} · {len(rows)}","","| Project | Description | Last push (UTC) |","| :--- | :--- | :--- |"])
     for r in rows:
         lines.append(f"| [{safe(r['name'])}]({r['html_url']}) | {safe(r['description'] or config['descriptions'].get(r['name'],'—'))} | {(r['pushed_at'] or r['created_at'])[:10]} |")
     lines.append("")
-lines.extend(["## Daria's diary","","Recent repository updates:",""])
+lines.extend(["</details>","","## Daria's diary","","Recent repository updates:",""])
 for r in sorted([r for rows in groups.values() for r in rows],key=lambda r:r["pushed_at"] or "",reverse=True)[:5]:
     lines.append(f"- {(r['pushed_at'] or r['created_at'])[:10]} · [{safe(r['name'])}]({r['html_url']})")
 lines.extend(["","---","","<div align=\"center\">","","<sub>Automatically refreshed · "+now.strftime("%Y-%m-%d")+" UTC · <a href=\"https://github.com/dariumi?tab=repositories\">Explore repositories</a></sub>","","</div>",""])
