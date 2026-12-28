@@ -23,24 +23,44 @@ season="winter" if now.month in (12,1,2) else "spring" if now.month in (3,4,5) e
 greeting={"winter":"❄️ Happy winter! Make yourself a cup of cocoa.","spring":"🌸 New season, new ideas.","summer":"☀️ Sunny days and fresh builds.","autumn":"🍂 Cozy evenings and little experiments."}[season]
 mood="Excited" if groups["New"] else "Focused" if groups["Active"] else "Relaxed"
 note={"Excited":"Something new is taking shape!","Focused":"There is fresh code in the workshop.","Relaxed":"A quiet moment to explore and recharge."}[mood]
-lines=["<div align=\"center\">","","# dariumi · Daria's little universe","",greeting,"","Local intelligence · Privacy · Systems · Interfaces","","</div>","","> **Daria · "+mood+"** — "+note,"","## Project universe","", "Activity labels reflect repository pushes, not a promise of ongoing support.",""]
+def esc(s): return html.escape(str(s or ""),quote=True)
+def card(r,status):
+    name=esc(r["name"])
+    desc=r.get("description") or config["descriptions"].get(r["name"],"An independent project")
+    import textwrap
+    chunks=textwrap.wrap(desc,width=48)[:3]
+    colors={"New":"#f5c77d","Active":"#8cddd0","Maintained":"#c7a6fa","Quiet":"#b9a9c5","Experimental":"#f5c77d","On hold":"#b9a9c5","Archived":"#b9a9c5"}
+    color=colors[status]
+    body="".join(f'<text x="20" y="{83+i*17}" fill="#e1d5e5" font-size="12">{esc(t)}</text>' for i,t in enumerate(chunks))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="160" viewBox="0 0 360 160"><rect x="1" y="1" width="358" height="158" rx="15" fill="#241e30" stroke="#58445e"/><path d="M20 17h45" stroke="{color}" stroke-width="3" stroke-linecap="round"/><g font-family="Verdana,sans-serif"><text x="20" y="42" font-size="17" font-weight="bold" fill="#f6e8f4">{name}</text><text x="20" y="61" font-size="10" fill="{color}">{esc(status.upper())} · {esc(r.get("language") or "PROJECT")}</text>{body}<text x="20" y="145" font-size="10" fill="#b9a9c5">Updated {r["pushed_at"][:10]} · ★ {r.get("stargazers_count",0)}</text></g></svg>'
+recent=sorted([(r,k) for k,rows in groups.items() for r in rows if not r["archived"]],key=lambda pair:pair[0]["pushed_at"],reverse=True)
+out=ROOT/"assets/generated"
+out.mkdir(exist_ok=True)
+for old in out.glob("project-*.svg"): old.unlink()
+lines=['<div align="center">','']
 if season=="winter" and (ROOT/"assets/winter.png").exists():
-    lines[2:2]=['<img src="assets/garland.svg" width="100%" alt="Festive lights">','','<img src="assets/winter.png" width="100%" alt="Daria in her winter workshop">','']
-icons={"New":"✨","Active":"🟢","Maintained":"🟣","Quiet":"🌙","Experimental":"🧪","On hold":"⏸️","Archived":"📦"}
-def safe(s): return html.escape(str(s or ""),quote=False).replace("|","&#124;").replace("\n"," ").replace("[","&#91;").replace("]","&#93;").replace("*","&#42;").replace("_","&#95;").replace("`","&#96;")
-recent=sorted([r for rows in groups.values() for r in rows if not r["archived"]],key=lambda r:r["pushed_at"] or "",reverse=True)
-lines.extend(["## Latest work","","Most recently updated public projects (regardless of activity status).",""])
-for r in recent[:4]:
-    lines.append(f"- **[{safe(r['name'])}]({r['html_url']})** — {safe(r['description'] or 'Public project')} · {(r['pushed_at'] or r['created_at'])[:10]}")
-lines.extend(["","<details>","<summary>Explore all projects</summary>",""])
-for status,rows in groups.items():
-    if not rows: continue
-    lines.extend([f"### {icons[status]} {status} · {len(rows)}","","| Project | Description | Last push (UTC) |","| :--- | :--- | :--- |"])
-    for r in rows:
-        lines.append(f"| [{safe(r['name'])}]({r['html_url']}) | {safe(r['description'] or config['descriptions'].get(r['name'],'—'))} | {(r['pushed_at'] or r['created_at'])[:10]} |")
-    lines.append("")
-lines.extend(["</details>","","## Daria's diary","","Recent repository updates:",""])
-for r in sorted([r for rows in groups.values() for r in rows],key=lambda r:r["pushed_at"] or "",reverse=True)[:5]:
-    lines.append(f"- {(r['pushed_at'] or r['created_at'])[:10]} · [{safe(r['name'])}]({r['html_url']})")
-lines.extend(["","---","","<div align=\"center\">","","<sub>Automatically refreshed · "+now.strftime("%Y-%m-%d")+" UTC · <a href=\"https://github.com/dariumi?tab=repositories\">Explore repositories</a></sub>","","</div>",""])
+    lines+=['<img src="assets/garland.svg" width="100%" alt="Festive lights">','','<img src="assets/winter.png" width="100%" alt="Daria in her winter workshop">','']
+lines+=["# Daria's little universe","",greeting,"","**Machine learning · Voice · Privacy · Creative systems**","","[Website](https://arkonova.network) · [Repositories](https://github.com/dariumi?tab=repositories)","","</div>","","## ✦ Inside the workshop","","> **Daria · "+mood+"** — "+note,""]
+total=sum(map(len,groups.values()))
+segments=[]; x=20
+palette=["#f5c77d","#8cddd0","#c7a6fa","#b9a9c5","#ee9fc6","#8a829c","#696478"]
+for (k,rows),color in zip(groups.items(),palette):
+    w=680*len(rows)/max(total,1)
+    if w: segments.append(f'<rect x="{x}" y="45" width="{w}" height="12" fill="{color}"/>')
+    x+=w
+summary=f'<svg xmlns="http://www.w3.org/2000/svg" width="720" height="100" viewBox="0 0 720 100"><rect width="720" height="100" rx="14" fill="#241e30"/><g font-family="Verdana,sans-serif"><text x="20" y="29" fill="#f6e8f4" font-size="15">{total} public projects · {len(groups["New"])} new · {len(groups["Active"])} active</text>{"".join(segments)}<text x="20" y="80" fill="#cbbbd1" font-size="12">{len(groups["Maintained"])} recent · {len(groups["Quiet"])} quiet · based on last push</text></g></svg>'
+(out/"activity.svg").write_text(summary)
+lines+=['<img src="assets/generated/activity.svg" width="100%" alt="Public project activity summary">',"","## ✧ Latest creations","","<div align=\"center\">",""]
+for i,(r,k) in enumerate(recent[:6]):
+    path=f"assets/generated/project-{i}.svg"
+    (ROOT/path).write_text(card(r,k))
+    lines.append(f'<a href="{esc(r["html_url"])}"><img src="{path}" width="48%" alt="{esc(r["name"])} — {esc(k)}"></a>')
+    if i%2==1: lines.append("")
+lines+=["","</div>","","## ♡ Daria's diary",""]
+for r,k in recent[:3]: lines.append(f'- **{r["pushed_at"][:10]}** · [{r["name"]}]({r["html_url"]}) — repository update')
+lines+=["","<details>","<summary>Explore the entire project universe</summary>",""]
+for k,rows in groups.items():
+    if rows:
+        lines += [f"**{k} · {len(rows)}**",""]+[f'- [{r["name"]}]({r["html_url"]})' for r in rows]+[""]
+lines+=["</details>","","---","","<div align=\"center\">","",f"<sub>Made with care ♡ · Refreshed {now:%Y-%m-%d} UTC</sub>","","</div>",""]
 (ROOT/"README.md").write_text("\n".join(lines),encoding="utf-8")
