@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="assets/garland.svg" width="100%" alt="Festive lights">
+
+<img src="assets/winter.png" width="100%" alt="Daria in her winter workshop">
+
 # dariumi · Daria's little universe
 
 ❄️ ✧ ♡ ✧ ❄️
@@ -23,7 +27,9 @@ Most recently updated public projects, ordered by last push.
 | [DariaOS-assets](https://github.com/dariumi/DariaOS-assets) | Themes, wallpapers and plugins | 2026-08-22 |
 | [Daria](https://github.com/dariumi/Daria) | Desktop AI companion | 2026-07-28 |
 
-## All projects
+<details>
+<summary>Explore all projects</summary>
+
 
 Activity labels reflect repository pushes, not a promise of ongoing support.
 
@@ -43,6 +49,8 @@ Activity labels reflect repository pushes, not a promise of ongoing support.
 - [ArovaML](https://github.com/dariumi/ArovaML)
 - [Arkonova-Network](https://github.com/dariumi/Arkonova-Network)
 - [darko](https://github.com/dariumi/darko)
+
+</details>
 
 ## Daria's diary
 
