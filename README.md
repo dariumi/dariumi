@@ -4,28 +4,43 @@
 
 <img src="assets/winter.png" width="100%" alt="Daria in her winter workshop">
 
-# dariumi · Daria's little universe
+# Daria's little universe
 
-❄️ ✧ ♡ ✧ ❄️
+❄️ Happy winter! Make yourself a cup of cocoa.
 
-Happy winter! Make yourself a cup of cocoa.
+**Machine learning · Voice · Privacy · Creative systems**
 
-Local intelligence · Privacy · Systems · Interfaces
+[Website](https://arkonova.network) · [Repositories](https://github.com/dariumi?tab=repositories)
 
 </div>
 
-> **Daria** — Welcome to our little universe of code!
+## ✦ Inside the workshop
 
-## Latest work
+> **Daria · Relaxed** — A quiet moment to explore and recharge.
 
-Most recently updated public projects, ordered by last push.
+<img src="assets/generated/activity.svg" width="100%" alt="Public project activity summary">
 
-| Project | Description | Last push (UTC) |
-| :--- | :--- | :--- |
-| [codex-browser-bridge](https://github.com/dariumi/codex-browser-bridge) | Browser automation over MCP | 2026-11-07 |
-| [Vox](https://github.com/dariumi/Vox) | Cross-platform TTS inference engine | 2026-10-26 |
-| [DariaOS-assets](https://github.com/dariumi/DariaOS-assets) | Themes, wallpapers and plugins | 2026-08-22 |
-| [Daria](https://github.com/dariumi/Daria) | Desktop AI companion | 2026-07-28 |
+## ✧ Latest creations
+
+<div align="center">
+
+<a href="https://github.com/dariumi/codex-browser-bridge"><img src="assets/generated/project-0.svg" width="48%" alt="codex-browser-bridge"></a>
+<a href="https://github.com/dariumi/Vox"><img src="assets/generated/project-1.svg" width="48%" alt="Vox"></a>
+
+<a href="https://github.com/dariumi/DariaOS-assets"><img src="assets/generated/project-2.svg" width="48%" alt="DariaOS-assets"></a>
+<a href="https://github.com/dariumi/Daria"><img src="assets/generated/project-3.svg" width="48%" alt="Daria"></a>
+
+<a href="https://github.com/dariumi/veil"><img src="assets/generated/project-4.svg" width="48%" alt="veil"></a>
+<a href="https://github.com/dariumi/Daphne"><img src="assets/generated/project-5.svg" width="48%" alt="Daphne"></a>
+
+
+</div>
+
+## ♡ Daria's diary
+
+- **2026-11-07** · [codex-browser-bridge](https://github.com/dariumi/codex-browser-bridge) — repository update
+- **2026-10-26** · [Vox](https://github.com/dariumi/Vox) — repository update
+- **2026-08-22** · [DariaOS-assets](https://github.com/dariumi/DariaOS-assets) — repository update
 
 <details>
 <summary>Explore all projects</summary>
@@ -52,16 +67,10 @@ Activity labels reflect repository pushes, not a promise of ongoing support.
 
 </details>
 
-## Daria's diary
-
-- 2026-11-07 · codex-browser-bridge
-- 2026-10-26 · Vox
-- 2026-08-22 · DariaOS-assets
-
 ---
 
 <div align="center">
 
-<sub>Snapshot · 2026-12-28 UTC · <a href="https://github.com/dariumi?tab=repositories">Explore repositories</a></sub>
+<sub>Made with care ♡ · Snapshot 2026-12-28 UTC</sub>
 
 </div>
