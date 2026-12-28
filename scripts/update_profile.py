@@ -26,6 +26,11 @@ note={"Excited":"Something new is taking shape!","Focused":"There is fresh code 
 lines=["<div align=\"center\">","","# dariumi · Daria's little universe","",greeting,"","Local intelligence · Privacy · Systems · Interfaces","","</div>","","> **Daria · "+mood+"** — "+note,"","## Project universe","", "Activity labels reflect repository pushes, not a promise of ongoing support.",""]
 icons={"New":"✨","Active":"🟢","Maintained":"🟣","Quiet":"🌙","Experimental":"🧪","On hold":"⏸️","Archived":"📦"}
 def safe(s): return html.escape(str(s or ""),quote=False).replace("|","&#124;").replace("\n"," ").replace("[","&#91;").replace("]","&#93;").replace("*","&#42;").replace("_","&#95;").replace("`","&#96;")
+recent=sorted([r for rows in groups.values() for r in rows if not r["archived"]],key=lambda r:r["pushed_at"] or "",reverse=True)
+lines.extend(["## Latest work","","Most recently updated public projects (regardless of activity status).",""])
+for r in recent[:4]:
+    lines.append(f"- **[{safe(r['name'])}]({r['html_url']})** — {safe(r['description'] or 'Public project')} · {(r['pushed_at'] or r['created_at'])[:10]}")
+lines.extend(["","## All projects",""])
 for status,rows in groups.items():
     if not rows: continue
     lines.extend([f"### {icons[status]} {status} · {len(rows)}","","| Project | Description | Last push (UTC) |","| :--- | :--- | :--- |"])
